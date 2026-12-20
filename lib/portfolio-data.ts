@@ -19,7 +19,7 @@ export const profile = {
   name: "Aayush Gokhale",
   username: "AayushGokhale2005",
   email: "aayushgokhale375@gmail.com",
-  linkedin: "https://linkedin.com/in/aayush-gokhale",
+  linkedin: "https://www.linkedin.com/in/aayush-g",
   github: "https://github.com/AayushGokhale2005",
   url: "https://codeberg.org/AayushGokhale2005",
   education: {
