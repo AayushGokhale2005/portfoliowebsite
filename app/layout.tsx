@@ -1,6 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { profile } from '@/lib/portfolio-data'
+import { description, preview, siteUrl, title } from '@/lib/site'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -10,10 +12,27 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Aayush Gokhale | Desktop',
-  description:
-    "A Windows XP-style desktop portfolio. Open project folders in Internet Explorer to explore Aayush Gokhale on Codeberg.",
-  generator: 'v0.app',
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  authors: [{ name: profile.name, url: siteUrl }],
+  alternates: { canonical: siteUrl },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  openGraph: {
+    type: 'website',
+    siteName: profile.name,
+    locale: 'en_US',
+    url: siteUrl,
+    title,
+    description,
+    images: [preview],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{ url: preview.url, alt: preview.alt }],
+  },
 }
 
 export const viewport = {
