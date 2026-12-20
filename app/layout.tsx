@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: 'INC4loIrFB5-57mVhcdzZZQnGj_X9_GieUls-yRWA-0' },
   title,
   description,
   authors: [{ name: profile.name, url: siteUrl }],
