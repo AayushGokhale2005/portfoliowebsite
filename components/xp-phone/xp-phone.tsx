@@ -3,7 +3,8 @@
 import { Games } from "../games"
 import { Gamepad2 } from "lucide-react"
 
-import { useState } from "react"
+import type { FinderProps } from "@/components/portfolio-shell"
+import { useImperativeHandle, useState } from "react"
 import { profile, repos } from "@/lib/portfolio-data"
 import { NotepadIcon, BriefcaseIcon, FolderIcon, IeIcon } from "@/components/xp-icons"
 import { XpPhoneStatusBar } from "./xp-phone-status-bar"
@@ -21,7 +22,11 @@ type Screen =
   | { type: "projects" }
   | { type: "project"; name: string }
 
-export function XpPhone() {
+export function XpPhone({ launcher, onFind }: FinderProps) {
+  useImperativeHandle(launcher, () => ({
+    openProject: name => navigate({ type: "project", name }),
+  }))
+
   const [stack, setStack] = useState<Screen[]>([{ type: "about" }])
 
   const screen = stack[stack.length - 1]
@@ -62,7 +67,7 @@ export function XpPhone() {
 
       {!isHome && (
         <div className="xp-phone-appbar shrink-0 px-4 py-3">
-          <h1 className="font-tahoma text-[28px] font-bold leading-none text-white drop-shadow-sm">
+          <h1 className="break-words font-tahoma text-[28px] font-bold leading-none text-white drop-shadow-sm">
             {getTitle()}
           </h1>
         </div>
@@ -192,7 +197,7 @@ export function XpPhone() {
         )}
       </div>
 
-      <XpPhoneNavBar showBack={!isHome} onBack={goBack} onStart={goHome} />
+      <XpPhoneNavBar onFind={onFind} showBack={!isHome} onBack={goBack} onStart={goHome} />
     </div>
   )
 }

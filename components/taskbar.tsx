@@ -1,6 +1,6 @@
 "use client"
 
-import { Gamepad2 } from "lucide-react"
+import { Gamepad2, Search } from "lucide-react"
 
 import { useEffect, useState } from "react"
 import { StartFlag, IeIcon, NotepadIcon, BriefcaseIcon } from "@/components/xp-icons"
@@ -8,6 +8,7 @@ import { StartFlag, IeIcon, NotepadIcon, BriefcaseIcon } from "@/components/xp-i
 type TaskItem = { id: string; title: string; type: "about" | "experience" | "games" | "repo" }
 
 type Props = {
+  onFind: () => void
   tasks: TaskItem[]
   activeId: string | null
   onTaskClick: (id: string) => void
@@ -22,7 +23,7 @@ function TaskIcon({ type }: { type: TaskItem["type"] }) {
   return <IeIcon size={15} />
 }
 
-export function Taskbar({ tasks, activeId, onTaskClick, onStartClick, startOpen }: Props) {
+export function Taskbar({ onFind, tasks, activeId, onTaskClick, onStartClick, startOpen }: Props) {
   const [time, setTime] = useState("")
 
   useEffect(() => {
@@ -69,6 +70,13 @@ export function Taskbar({ tasks, activeId, onTaskClick, onStartClick, startOpen 
           </button>
         ))}
       </div>
+
+      <button
+        className="flex shrink-0 items-center gap-1 px-3 font-tahoma text-xs text-white hover:bg-blue-500"
+        onClick={onFind}
+      >
+        <Search size={16} /> Project Finder
+      </button>
 
       {/* System tray */}
       <div className="xp-tray flex items-center gap-2 border-l border-[#1b46b0] bg-gradient-to-b from-[#1290e9] to-[#0d6fc4] px-2">

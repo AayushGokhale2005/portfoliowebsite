@@ -41,7 +41,8 @@ export function ProjectContent({ repo }: { repo: Repo }) {
   if (error) {
     return (
       <div className="p-4 font-tahoma text-[13px] text-black">
-        <p className="mb-2 font-bold">Could not load project</p>
+        <p className="mb-2">{repo.description}</p>
+        <p className="mb-2">Repository preview unavailable.</p>
         <a href={repo.url} target="_blank" rel="noopener noreferrer" className="text-[#0033cc] underline">
           Open on Codeberg
         </a>

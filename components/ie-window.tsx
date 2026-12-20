@@ -65,8 +65,8 @@ export function IeWindow({ repo, zIndex, initialOffset, active, onFocus, onClose
   const style: React.CSSProperties = maximized
     ? { left: 0, top: 0, width: "100%", height: "calc(100% - 40px)", zIndex }
     : {
-        left: pos.x,
-        top: pos.y,
+        left: `min(${pos.x}px, calc(100vw - min(760px, 94vw) - 8px))`,
+        top: `min(${pos.y}px, calc(100dvh - min(560px, 78vh) - 44px))`,
         width: "min(760px, 94vw)",
         height: "min(560px, 78vh)",
         zIndex,
@@ -85,7 +85,7 @@ export function IeWindow({ repo, zIndex, initialOffset, active, onFocus, onClose
         className={`xp-titlebar ${active ? "" : "xp-titlebar-inactive"} flex h-[30px] shrink-0 items-center gap-2 px-2`}
         onMouseDown={(e) => {
           if (maximized) return
-          dragRef.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y }
+          dragRef.current = { dx: e.clientX - e.currentTarget.getBoundingClientRect().left, dy: e.clientY - e.currentTarget.getBoundingClientRect().top }
         }}
         onDoubleClick={() => setMaximized((m) => !m)}
       >
@@ -173,7 +173,8 @@ export function IeWindow({ repo, zIndex, initialOffset, active, onFocus, onClose
         )}
         {error && (
           <div className="p-6 font-tahoma text-[12px] text-black">
-            <p className="mb-2 text-[14px] font-bold">The page cannot be displayed</p>
+            <h1 className="mb-2 text-[18px] font-bold text-[#0033cc]">{repo.name}</h1>
+            <p className="mb-3 text-[13px]">{repo.description}</p>
             <p className="mb-4 text-[#444]">
               Internet Explorer cannot load this repository preview. You can still visit it directly.
             </p>
@@ -207,7 +208,7 @@ function RepoPage({ repo, data }: { repo: Repo; data: RepoData }) {
         </a>
       </h1>
 
-      {data.description && <p className="mb-3 text-[#333]">{data.description}</p>}
+      <p className="mb-3 text-[#333]">{data.description || repo.description}</p>
 
       <div className="mb-4 flex flex-wrap gap-4 text-[12px] text-[#555]">
         {data.language && <span>● {data.language}</span>}

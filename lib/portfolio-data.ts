@@ -116,7 +116,7 @@ export const workExperience: WorkExperience[] = [
   },
 ]
 
-export const repos: Repo[] = [
+export const repos = [
   {
     name: "OpenVM",
     description: "A Linux desktop in your browser",
@@ -169,7 +169,7 @@ export const repos: Repo[] = [
   },
   {
     name: "ChatBot",
-    description: "",
+    description: "A Python desktop chatbot built with LangChain and Tkinter",
     url: "https://codeberg.org/AayushGokhale2005/ChatBot",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/ChatBot",
   },
@@ -181,44 +181,38 @@ export const repos: Repo[] = [
   },
   {
     name: "StockSnap",
-    description: "",
+    description: "A Chrome extension for tracking stock prices and financial news",
     url: "https://codeberg.org/AayushGokhale2005/StockSnap",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/StockSnap",
   },
   {
     name: "finfreedom",
-    description: "",
+    description: "Stock analysis with Next.js, FastAPI and machine learning",
     url: "https://codeberg.org/AayushGokhale2005/finfreedom",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/finfreedom",
   },
   {
     name: "photosandroidapp",
-    description: "",
+    description: "An Android photo library with albums, tags and search",
     url: "https://codeberg.org/AayushGokhale2005/photosandroidapp",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/photosandroidapp",
   },
   {
     name: "BookManagementSys",
-    description: "",
+    description: "A Python and SQL desktop app for managing a book collection",
     url: "https://codeberg.org/AayushGokhale2005/BookManagementSys",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/BookManagementSys",
   },
   {
     name: "immigration-trends-plainsboro",
-    description: "",
+    description: "An interactive Dash and Plotly dashboard for Plainsboro immigration data",
     url: "https://codeberg.org/AayushGokhale2005/immigration-trends-plainsboro",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/immigration-trends-plainsboro",
   },
   {
     name: "penscribe",
-    description: "",
+    description: "A desktop dictation tool that uses Whisper to turn speech into polished text",
     url: "https://codeberg.org/AayushGokhale2005/penscribe",
     apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/penscribe",
   },
-  {
-    name: "cli-app",
-    description: "",
-    url: "https://codeberg.org/AayushGokhale2005/cli-app",
-    apiUrl: "https://codeberg.org/api/v1/repos/AayushGokhale2005/cli-app",
-  },
-]
+] as const satisfies readonly Repo[]

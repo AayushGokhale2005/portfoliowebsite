@@ -3,12 +3,13 @@
 import { StartFlag } from "@/components/xp-icons"
 
 type Props = {
+  onFind: () => void
   showBack: boolean
   onBack: () => void
   onStart: () => void
 }
 
-export function XpPhoneNavBar({ showBack, onBack, onStart }: Props) {
+export function XpPhoneNavBar({ onFind, showBack, onBack, onStart }: Props) {
   return (
     <div className="xp-phone-navbar flex shrink-0 items-center justify-between px-4 py-2">
       <button
@@ -35,7 +36,8 @@ export function XpPhoneNavBar({ showBack, onBack, onStart }: Props) {
       <button
         type="button"
         className="flex h-10 w-10 items-center justify-center rounded-sm font-tahoma text-[18px] text-white opacity-80"
-        aria-label="Search"
+        aria-label="Project Finder"
+        onClick={onFind}
       >
         🔍
       </button>

@@ -2,7 +2,8 @@
 
 import { Gamepad2 } from "lucide-react"
 
-import { useState } from "react"
+import type { FinderProps } from "@/components/portfolio-shell"
+import { useImperativeHandle, useState } from "react"
 import { repos } from "@/lib/portfolio-data"
 import { Games } from "./games"
 import { XpWindowShell } from "./xp-window-shell"
@@ -37,7 +38,14 @@ const DESKTOP_ITEMS = [
   { id: "experience", label: "Work Experience", type: "experience" as const, icon: BriefcaseIcon },
 ]
 
-export function Desktop() {
+export function Desktop({ launcher, onFind }: FinderProps) {
+  useImperativeHandle(launcher, () => ({
+    openProject(name) {
+      setStartOpen(false)
+      openWindow("repo", name)
+    },
+  }))
+
   const [selected, setSelected] = useState<string | null>("about")
   const [windows, setWindows] = useState<OpenWindow[]>([
     { id: ABOUT_WINDOW_ID, type: "about", z: 11, offset: 0 },
@@ -199,6 +207,7 @@ export function Desktop() {
       />
 
       <Taskbar
+        onFind={onFind}
         tasks={windows.map((w) => ({ id: w.id, title: getTaskTitle(w), type: w.type }))}
         activeId={activeId}
         onTaskClick={focusWindow}
