@@ -39,7 +39,7 @@ const DESKTOP_ITEMS = [
   { id: "experience", label: "Work Experience", type: "experience" as const, icon: BriefcaseIcon },
 ]
 
-export function Desktop({ launcher, onFind }: FinderProps) {
+export function Desktop({ launcher, onFind, onWindowActivate }: FinderProps & { onWindowActivate: () => void }) {
   useImperativeHandle(launcher, () => ({
     openProject(name) {
       setStartOpen(false)
@@ -57,6 +57,7 @@ export function Desktop({ launcher, onFind }: FinderProps) {
   const [openCount, setOpenCount] = useState(1)
 
   function openWindow(type: WindowType, repoName?: string) {
+    onWindowActivate()
     const windowKey = type === "repo" ? repoName! : type
     const existing = windows.find((w) =>
       w.type === "repo" ? w.repoName === repoName : w.type === type,
@@ -77,6 +78,7 @@ export function Desktop({ launcher, onFind }: FinderProps) {
   }
 
   function focusWindow(id: string) {
+    onWindowActivate()
     const z = topZ + 1
     setTopZ(z)
     setWindows((w) => w.map((win) => (win.id === id ? { ...win, z } : win)))

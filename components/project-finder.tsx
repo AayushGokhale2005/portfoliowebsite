@@ -13,71 +13,116 @@ const questions = [
   { key: "domain", label: "What kind of work interests you?", options: domains },
 ] as const
 
-export function ProjectFinder({ open, onClose, onSelect }: SelectProject & { open: boolean; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+type FinderWindowProps = SelectProject & {
+  state: "initial" | "front" | "back" | "closed"
+  onClose: () => void
+  onActivate: () => void
+}
+
+export function ProjectFinder({ state, onClose, onActivate, onSelect }: FinderWindowProps) {
+  const panel = useRef<HTMLElement>(null)
+  const drag = useRef<{ x: number; y: number } | null>(null)
+  const [position, setPosition] = useState<{ x: number; y: number } | null>(null)
   const [answers, setAnswers] = useState<Preferences>({ role: "", skill: "", domain: "" })
   const [results, setResults] = useState(false)
+
+  function fitPosition(element: HTMLElement, x: number, y: number) {
+    const bottom = window.matchMedia("(min-width: 48rem)").matches ? 48 : 72
+    return {
+      x: Math.max(4, Math.min(x, window.innerWidth - element.offsetWidth - 4)),
+      y: Math.max(4, Math.min(y, window.innerHeight - element.offsetHeight - bottom)),
+    }
+  }
+
   useEffect(() => {
-    const element = dialog.current!
-    if (open) element.showModal()
-    else element.close()
-  }, [open])
+    const element = panel.current
+    if (!element) return
+    const fit = () => setPosition(current => current && fitPosition(element, current.x, current.y))
+    const observer = new ResizeObserver(fit)
+    observer.observe(element)
+    window.addEventListener("resize", fit)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", fit)
+    }
+  }, [state])
+
+  if (state === "closed") return null
 
   return (
-    <dialog ref={dialog} onCancel={onClose} aria-labelledby="finder-title"
-      className="xp-window xp-scrollbar fixed inset-0 m-auto max-h-[90dvh] w-[370px] max-w-[94vw] overflow-y-auto font-tahoma text-[13px] text-black backdrop:bg-[#122040]/20">
-      <div className="xp-titlebar flex items-center gap-2 px-2 py-1 text-white">
+    <section ref={panel} role="dialog" aria-labelledby="finder-title"
+      onPointerDown={onActivate} onFocus={onActivate}
+      onKeyDown={event => { if (event.key === "Escape") onClose() }}
+      style={{ zIndex: state === "back" ? 10 : 9996, left: position?.x, top: position?.y }}
+      className={`xp-window fixed top-3 right-3 flex max-h-[calc(100dvh-90px)] w-[350px] max-w-[94vw] flex-col overflow-hidden font-tahoma text-[13px] text-black md:top-[min(96px,12dvh)] md:right-4 md:max-h-[calc(88dvh-52px)] ${state === "initial" ? "max-md:hidden" : ""}`}>
+      <div
+        className={`xp-titlebar flex shrink-0 cursor-move touch-none items-center gap-2 px-2 py-1 text-white select-none ${state === "back" ? "xp-titlebar-inactive" : ""}`}
+        onPointerDown={event => {
+          if (event.button !== 0 || !event.isPrimary || (event.target as Element).closest("button")) return
+          const rect = panel.current!.getBoundingClientRect()
+          drag.current = { x: event.clientX - rect.left, y: event.clientY - rect.top }
+          event.currentTarget.setPointerCapture(event.pointerId)
+        }}
+        onPointerMove={event => {
+          if (drag.current && event.currentTarget.hasPointerCapture(event.pointerId)) {
+            setPosition(fitPosition(panel.current!, event.clientX - drag.current.x, event.clientY - drag.current.y))
+          }
+        }}
+        onLostPointerCapture={() => { drag.current = null }}
+      >
         <Search size={16} />
         <h2 id="finder-title" className="flex-1 font-bold">Project Finder</h2>
         <button className="xp-titlebtn grid size-6 place-items-center bg-[#d24f3f]" aria-label="Close Project Finder" onClick={onClose}>
           <X size={16} />
         </button>
       </div>
-      <div className="flex items-center gap-3 border-b border-[#aca899] bg-white px-4 py-3">
-        <FolderIcon size={38} />
-        <div>
-          <h3 className="font-bold text-[#003399]">{results ? "Your project matches" : "Hiring for your team?"}</h3>
-          <p>{results ? "Open a project to explore it." : "Answer one or more questions to find relevant projects."}</p>
+      <div className="xp-scrollbar overflow-y-auto">
+        <div className="flex items-center gap-3 border-b border-[#aca899] bg-white px-4 py-3">
+          <FolderIcon size={38} />
+          <div>
+            <h3 className="font-bold text-[#003399]">{results ? "Your project matches" : "Hiring for your team?"}</h3>
+            <p>{results ? "Open a project to explore it." : "Answer one or more questions to find relevant projects."}</p>
+          </div>
         </div>
+        {results ? (
+          <div className="space-y-2 p-3">
+            {recommend(answers).map(({ repo, title, reasons }) => (
+              <button key={repo.name} onClick={() => onSelect(repo.name)}
+                className="flex w-full items-center gap-2 border border-[#7f9db9] bg-white p-2 text-left hover:bg-[#edf5ff]">
+                <div className="flex-1">
+                  <strong className="text-[#003399]">{title}</strong>
+                  <p className="line-clamp-2 text-xs">{repo.description}</p>
+                  <p className="mt-1 text-xs text-[#28612a]">{reasons.join(" · ")}</p>
+                </div>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+            <div className="flex justify-end gap-2 pt-1">
+              <button className="xp-btn px-3 py-1" onClick={() => setResults(false)}>Edit answers</button>
+              <button className="xp-btn px-3 py-1" onClick={onClose}>Close</button>
+            </div>
+          </div>
+        ) : (
+          <form className="space-y-3 p-4" onSubmit={e => { e.preventDefault(); setResults(true) }}>
+            {questions.map(({ key, label, options }) => (
+              <label key={key} className="block">
+                {label}
+                <select className="mt-1 block w-full border border-[#7f9db9] bg-white px-1 py-1 text-base md:text-[13px]"
+                  value={answers[key]} onChange={e => setAnswers({ ...answers, [key]: e.target.value })}>
+                  <option value="">No preference</option>
+                  {options.map(option => <option key={option}>{option}</option>)}
+                </select>
+              </label>
+            ))}
+            <div className="flex justify-end gap-2 pt-1">
+              <button type="button" onClick={onClose} className="xp-btn px-3 py-1">Skip</button>
+              <button className="xp-btn px-3 py-1 font-bold text-[#003399] disabled:text-gray-500"
+                disabled={!Object.values(answers).some(Boolean)}>Find projects →</button>
+            </div>
+          </form>
+        )}
       </div>
-      {results ? (
-        <div className="space-y-2 p-3">
-          {recommend(answers).map(({ repo, title, reasons }) => (
-            <button key={repo.name} onClick={() => onSelect(repo.name)}
-              className="flex w-full items-center gap-2 border border-[#7f9db9] bg-white p-2 text-left hover:bg-[#edf5ff]">
-              <div className="flex-1">
-                <strong className="text-[#003399]">{title}</strong>
-                <p className="line-clamp-2 text-xs">{repo.description}</p>
-                <p className="mt-1 text-xs text-[#28612a]">{reasons.join(" · ")}</p>
-              </div>
-              <ChevronRight size={16} />
-            </button>
-          ))}
-          <div className="flex justify-end gap-2 pt-1">
-            <button className="xp-btn px-3 py-1" onClick={() => setResults(false)}>Edit answers</button>
-            <button className="xp-btn px-3 py-1" onClick={onClose}>Close</button>
-          </div>
-        </div>
-      ) : (
-        <form className="space-y-3 p-4" onSubmit={e => { e.preventDefault(); setResults(true) }}>
-          {questions.map(({ key, label, options }) => (
-            <label key={key} className="block">
-              {label}
-              <select className="mt-1 block w-full border border-[#7f9db9] bg-white px-1 py-1 text-base md:text-[13px]"
-                value={answers[key]} onChange={e => setAnswers({ ...answers, [key]: e.target.value })}>
-                <option value="">No preference</option>
-                {options.map(option => <option key={option}>{option}</option>)}
-              </select>
-            </label>
-          ))}
-          <div className="flex justify-end gap-2 pt-1">
-            <button type="button" onClick={onClose} className="xp-btn px-3 py-1">Skip</button>
-            <button className="xp-btn px-3 py-1 font-bold text-[#003399] disabled:text-gray-500"
-              disabled={!Object.values(answers).some(Boolean)}>Find projects →</button>
-          </div>
-        </form>
-      )}
-    </dialog>
+    </section>
   )
 }
 
