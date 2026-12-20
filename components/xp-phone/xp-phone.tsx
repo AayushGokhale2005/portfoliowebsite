@@ -105,7 +105,7 @@ export function XpPhone({ launcher, onFind }: FinderProps) {
               />
               <XpPhoneTile
                 label="Games"
-                subtitle="Mine Meadow & Memory Match"
+                subtitle="Mine Meadow, Memory Match & Mesa Rush"
                 size="wide"
                 accent="green"
                 icon={<Gamepad2 size={32} />}

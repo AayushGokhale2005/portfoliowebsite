@@ -179,12 +179,12 @@ export function Desktop({ launcher, onFind, onWindowActivate }: FinderProps & { 
               active={activeId === win.id}
               onFocus={() => focusWindow(win.id)}
               onClose={() => closeWindow(win.id)}
-              defaultWidth="430px"
+              defaultWidth="min(510px, 92vw)"
               defaultHeight="min(680px, calc(100dvh - 100px))"
               statusLeft="Games"
               statusRight="One extra life per round"
             >
-              <Games />
+              <Games active={activeId === win.id} />
             </XpWindowShell>
           )
         }

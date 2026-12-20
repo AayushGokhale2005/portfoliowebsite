@@ -2,41 +2,50 @@
 
 import { useState } from "react"
 import { Bomb, Brain, Flag, Heart, RotateCcw } from "lucide-react"
+import { type Course } from "@/lib/mesa-race"
+import { MesaRush } from "./mesa-rush"
 import "./games.css"
 
-const games = ["Mine Meadow", "Memory Match"] as const
+const games = ["Mine Meadow", "Memory Match", "Mesa Rush"] as const
 type Game = typeof games[number]
 type Result = "playing" | "lost" | "won"
 
-export function Games() {
+export function Games({ active = true }: { active?: boolean }) {
   const [game, setGame] = useState<Game>(games[0])
+  const [course, setCourse] = useState<Course>("desert")
   const [round, setRound] = useState(0)
   return (
-    <div className="arcade">
-      <div className="flex gap-1 border-b border-[#aca899] p-2">
+    <div className="arcade" data-active={active}>
+      <div className="flex flex-wrap gap-1 border-b border-[#aca899] p-2">
         {games.map((name, i) => (
-          <button className="xp-btn flex items-center gap-1 px-2 py-1" key={name}
+          <button className="xp-btn flex items-center gap-1 px-1 py-1 text-xs" key={name}
             aria-pressed={game === name} onClick={() => setGame(name)}>
-            {i === 0 ? <Bomb size={16} /> : <Brain size={16} />} {name}
+            {i === 0 ? <Bomb size={14} /> : i === 1 ? <Brain size={14} /> : <span aria-hidden="true">🏁</span>} {name}
           </button>
         ))}
       </div>
-      <Round key={game + round} game={game} restart={() => setRound(round + 1)} />
+      {game === "Mesa Rush" && (
+        <div className="flex justify-center gap-2 pt-2">
+          <button className="xp-btn px-3 py-1" aria-pressed={course === "desert"} onClick={() => setCourse("desert")}>01 · Desert</button>
+          <button className="xp-btn px-3 py-1" aria-pressed={course === "miami"} onClick={() => setCourse("miami")}>02 · Miami</button>
+        </div>
+      )}
+      <Round course={course} active={active} key={game + course + round} game={game} restart={() => setRound(round + 1)} />
     </div>
   )
 }
 
-function Round({ game, restart }: { game: Game; restart: () => void }) {
+function Round({ game, restart, active, course }: { course: Course; active: boolean; game: Game; restart: () => void }) {
   const [result, setResult] = useState<Result>("playing")
   const [used, setUsed] = useState(false)
   const [viewing, setViewing] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
-  const Board = game === games[0] ? Meadow : Memory
+  const Board = game === games[0] ? Meadow : game === games[1] ? Memory : MesaRush
 
   return (
     <>
-      <div hidden={viewing} className="mx-auto max-w-[390px] p-3">
+      <div hidden={viewing} className={game === games[2] ? "mx-auto max-w-[750px] p-3" : "mx-auto max-w-[390px] p-3"}>
         <div className="mb-3 flex items-center justify-between">
           <span className="flex items-center gap-1">
             <Heart size={16} fill={used ? "none" : "#dc2828"} color="#a31616" />
@@ -48,7 +57,7 @@ function Round({ game, restart }: { game: Game; restart: () => void }) {
         </div>
         {result !== "playing" && (
           <div role="status" className="mb-3 rounded border border-[#769ad2] bg-white p-3 text-center">
-            <strong>{result === "won" ? "You won!" : game === games[0] ? "You hit a mine!" : "No guesses left!"}</strong>
+            <strong>{result === "won" ? (game === "Mesa Rush" ? "Race complete!" : "You won!") : game === games[0] ? "You hit a mine!" : game === games[1] ? "No guesses left!" : "Race over!"}</strong>
             {result === "lost" && !used ? (
               <>
                 <p className="my-2">View Aayush’s resume to keep your progress and get another chance.</p>
@@ -58,7 +67,7 @@ function Round({ game, restart }: { game: Game; restart: () => void }) {
           </div>
         )}
         <fieldset disabled={result !== "playing"}>
-          <Board revived={used} finish={setResult} />
+          <Board course={course} active={active} revived={used} finish={setResult} />
         </fieldset>
       </div>
       {viewing && (

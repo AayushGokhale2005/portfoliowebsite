@@ -157,7 +157,7 @@ export function ProjectTip({ onSelect, onMute }: SelectProject & { onMute: () =>
     <aside aria-label="Project spotlight" aria-live="polite"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
-      className="fixed right-3 bottom-20 z-[9997] w-[310px] max-w-[94vw] rounded-lg border border-[#373737] bg-[#ffffe1] p-3 font-tahoma text-[13px] text-black shadow-lg after:absolute after:-bottom-[9px] after:right-8 after:size-4 after:rotate-45 after:border-r after:border-b after:bg-[#ffffe1] md:bottom-14">
+      className="project-tip fixed right-3 bottom-20 z-[9997] w-[310px] max-w-[94vw] rounded-lg border border-[#373737] bg-[#ffffe1] p-3 font-tahoma text-[13px] text-black shadow-lg after:absolute after:-bottom-[9px] after:right-8 after:size-4 after:rotate-45 after:border-r after:border-b after:bg-[#ffffe1] md:bottom-14">
       <div className="flex items-center gap-2">
         <Info size={18} fill="#2265cf" color="white" />
         <strong className="flex-1">Project spotlight</strong>

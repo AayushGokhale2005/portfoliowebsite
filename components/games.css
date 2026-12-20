@@ -35,3 +35,11 @@
   background: #e2e8ee;
   border: 1px solid #b3bdca;
 }
+
+/* Keep controls clear of project balloons during play. */
+@media (width < 48rem) {
+  body:has(.xp-phone .arcade) .project-tip { display: none; }
+}
+@media (width >= 48rem) {
+  body:has(.xp-desktop .arcade[data-active="true"]) .project-tip { display: none; }
+}
