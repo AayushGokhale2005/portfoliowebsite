@@ -61,7 +61,7 @@ export function XpWindowShell({
   const style: React.CSSProperties = maximized
     ? { left: 0, top: 0, width: "100%", height: "calc(100% - 40px)", zIndex }
     : {
-        left: pos.x ?? `clamp(12px, calc(100vw - ${defaultWidth} - 12px), ${320 + initialOffset}px)`,
+        left: pos.x ?? `clamp(12px, calc(100vw - ${defaultWidth} - 12px), ${620 + initialOffset}px)`,
         top: pos.y,
         width: defaultWidth,
         height: defaultHeight,

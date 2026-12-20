@@ -19,7 +19,7 @@ export function DesktopIcon({ label, selected, onSelect, onOpen, icon }: Props) 
       onKeyDown={(e) => {
         if (e.key === "Enter") onOpen()
       }}
-      className="group flex w-[88px] flex-col items-center gap-1 rounded px-1 py-1.5 text-center outline-none"
+      className="group flex w-full flex-col items-center gap-2 rounded px-1 py-1 text-center outline-none"
       aria-label={`${label} folder`}
     >
       <span
@@ -30,7 +30,7 @@ export function DesktopIcon({ label, selected, onSelect, onOpen, icon }: Props) 
         {icon}
       </span>
       <span
-        className={`xp-icon-label max-w-full break-words font-tahoma text-[12px] leading-tight text-white ${
+        className={`xp-icon-label max-w-full text-balance break-words font-tahoma text-[12px] leading-tight text-white ${
           selected ? "xp-selected-label rounded-[1px] px-0.5" : ""
         }`}
       >

@@ -4,6 +4,7 @@ import { Gamepad2 } from "lucide-react"
 
 import type { FinderProps } from "@/components/portfolio-shell"
 import { useImperativeHandle, useState } from "react"
+import { projects } from "@/lib/project-matching"
 import { repos } from "@/lib/portfolio-data"
 import { Games } from "./games"
 import { XpWindowShell } from "./xp-window-shell"
@@ -105,7 +106,7 @@ export function Desktop({ launcher, onFind }: FinderProps) {
       }}
     >
       {/* Fill each column above the taskbar before starting the next. */}
-      <div className="absolute left-3 top-3 bottom-12 grid auto-cols-[88px] grid-flow-col grid-rows-[repeat(auto-fill,112px)] items-start gap-x-3">
+      <div className="xp-folder-grid absolute grid grid-flow-col items-start justify-start overflow-auto">
         {DESKTOP_ITEMS.map((item) => (
           <DesktopIcon
             key={item.id}
@@ -116,10 +117,10 @@ export function Desktop({ launcher, onFind }: FinderProps) {
             icon={item.type === "games" ? <Gamepad2 size={42} color="#162f70" fill="#f0f4ff" /> : <item.icon size={42} />}
           />
         ))}
-        {repos.map((repo) => (
+        {projects.map(({ repo, title }) => (
           <DesktopIcon
             key={repo.name}
-            label={repo.name}
+            label={title}
             selected={selected === repo.name}
             onSelect={() => setSelected(repo.name)}
             onOpen={() => openWindow("repo", repo.name)}
