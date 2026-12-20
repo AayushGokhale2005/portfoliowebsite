@@ -23,9 +23,11 @@ const fetcher = (url: string) =>
 
 export function ProjectContent({ repo }: { repo: Repo }) {
   const { data, error, isLoading } = useSWR(
-    `/api/repo?name=${encodeURIComponent(repo.name)}`,
+    "apiUrl" in repo ? `/api/repo?name=${encodeURIComponent(repo.name)}` : null,
     fetcher,
   )
+
+  if ("platform" in repo) return <ProjectOverview repo={repo} />
 
   if (isLoading) {
     return (
@@ -97,5 +99,32 @@ export function ProjectContent({ repo }: { repo: Repo }) {
         <p className="text-[12px] text-[#777]">No README available.</p>
       )}
     </div>
+  )
+}
+
+export function ProjectOverview({ repo }: { repo: Extract<Repo, { platform: string }> }) {
+  return (
+    <article className="mx-auto max-w-3xl p-5 font-tahoma text-[13px] text-[#333]">
+      <h1 className="mb-4 border-b-2 border-[#2185d0] pb-2 text-[20px] font-bold text-[#0033cc]">
+        {repo.name}
+      </h1>
+      <p className="mb-2 font-bold">{repo.description}</p>
+      <p className="mb-5 leading-relaxed">{repo.details}</p>
+      <div className="flex flex-wrap items-center gap-4">
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-sm border border-[#1b6e1b] bg-gradient-to-b from-[#459845] to-[#287628] px-4 py-2 text-[12px] font-bold text-white"
+        >
+          Open on {repo.platform} →
+        </a>
+        {repo.demo && (
+          <a href={repo.demo} target="_blank" rel="noopener noreferrer" className="text-[#0033cc] underline">
+            Try {repo.name}
+          </a>
+        )}
+      </div>
+    </article>
   )
 }

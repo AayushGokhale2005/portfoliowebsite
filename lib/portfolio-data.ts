@@ -2,8 +2,10 @@ export type Repo = {
   name: string
   description: string
   url: string
-  apiUrl: string
-}
+} & (
+  | { apiUrl: string }
+  | { platform: "GitHub" | "itch.io"; details: string; demo?: string }
+)
 
 export type WorkExperience = {
   title: string
@@ -115,6 +117,49 @@ export const workExperience: WorkExperience[] = [
 ]
 
 export const repos: Repo[] = [
+  {
+    name: "OpenVM",
+    description: "A Linux desktop in your browser",
+    details: "OpenVM uses v86 and WebAssembly to emulate an x86 computer on your device. Run Linux apps, use the terminal and explore the filesystem without a remote server.",
+    platform: "GitHub",
+    url: `${profile.github}/OpenVM`,
+  },
+  {
+    name: "Paperly",
+    description: "An offline notebook for Apple devices",
+    details: "Write, sketch and annotate PDFs on iPhone, iPad and Mac. Paperly also turns audio recordings into structured notes.",
+    platform: "GitHub",
+    url: `${profile.github}/Paperly`,
+  },
+  {
+    name: "Open Algo",
+    description: "Learning recommendations you control",
+    details: "Discover videos, courses, papers and code without an account. See why each resource was recommended and adjust seven controls to shape your feed.",
+    platform: "GitHub",
+    url: `${profile.github}/open-algo`,
+    demo: "https://open-algo.vercel.app",
+  },
+  {
+    name: "BugParcel",
+    description: "A CLI for reproducing bugs locally",
+    details: "Capture a failing command and the Git changes that led to it. Replay the failure in an isolated worktree and verify the fix without disturbing your working files.",
+    platform: "GitHub",
+    url: `${profile.github}/bugparcel-core`,
+  },
+  {
+    name: "QuantCache",
+    description: "A compiler for quantitative finance",
+    details: "QuantCache speeds up financial calculations by combining operations and reusing cached results across parameter sweeps. Its Rust runtime supports Python and C++.",
+    platform: "GitHub",
+    url: `${profile.github}/quantcache`,
+  },
+  {
+    name: "Metropolis",
+    description: "A city builder for Windows and macOS",
+    details: "Build a city from the ground up, plan its infrastructure and manage the economic and political challenges of governing it. The public beta is available on itch.io.",
+    platform: "itch.io",
+    url: "https://aayushgokhale2005.itch.io/metropolis",
+  },
   {
     name: "StudentPerformancePredictor",
     description:

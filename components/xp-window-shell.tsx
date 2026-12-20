@@ -35,7 +35,7 @@ export function XpWindowShell({
   menuBar,
   toolbar,
 }: Props) {
-  const [pos, setPos] = useState({ x: 80 + initialOffset, y: 50 + initialOffset })
+  const [pos, setPos] = useState<{ x: number | null; y: number }>({ x: null, y: 50 + initialOffset })
   const [maximized, setMaximized] = useState(false)
   const dragRef = useRef<{ dx: number; dy: number } | null>(null)
 
@@ -61,7 +61,7 @@ export function XpWindowShell({
   const style: React.CSSProperties = maximized
     ? { left: 0, top: 0, width: "100%", height: "calc(100% - 40px)", zIndex }
     : {
-        left: pos.x,
+        left: pos.x ?? `clamp(12px, calc(100vw - ${defaultWidth} - 12px), ${320 + initialOffset}px)`,
         top: pos.y,
         width: defaultWidth,
         height: defaultHeight,
@@ -80,7 +80,10 @@ export function XpWindowShell({
         className={`xp-titlebar ${active ? "" : "xp-titlebar-inactive"} flex h-[30px] shrink-0 items-center gap-2 px-2`}
         onMouseDown={(e) => {
           if (maximized) return
-          dragRef.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y }
+          dragRef.current = {
+            dx: e.clientX - e.currentTarget.getBoundingClientRect().left,
+            dy: e.clientY - pos.y,
+          }
         }}
         onDoubleClick={() => setMaximized((m) => !m)}
       >

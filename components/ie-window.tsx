@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { ProjectOverview } from "@/components/content/project-content"
 import ReactMarkdown from "react-markdown"
 import useSWR from "swr"
 import type { Repo } from "@/lib/portfolio-data"
@@ -41,7 +42,7 @@ export function IeWindow({ repo, zIndex, initialOffset, active, onFocus, onClose
   const addressUrl = repo.url
 
   const { data, error, isLoading } = useSWR(
-    `/api/repo?name=${encodeURIComponent(repo.name)}`,
+    "apiUrl" in repo ? `/api/repo?name=${encodeURIComponent(repo.name)}` : null,
     fetcher,
   )
 
@@ -163,6 +164,7 @@ export function IeWindow({ repo, zIndex, initialOffset, active, onFocus, onClose
 
       {/* Page content */}
       <div className="xp-scrollbar flex-1 overflow-auto bg-white">
+        {"platform" in repo && <ProjectOverview repo={repo} />}
         {isLoading && (
           <div className="flex h-full flex-col items-center justify-center gap-2 font-tahoma text-[12px] text-[#555]">
             <IeIcon size={28} />

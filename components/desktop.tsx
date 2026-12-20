@@ -90,8 +90,8 @@ export function Desktop() {
         }
       }}
     >
-      {/* Desktop icons - single column like classic XP */}
-      <div className="absolute left-3 top-3 flex flex-col gap-3">
+      {/* Fill each column above the taskbar before starting the next. */}
+      <div className="absolute left-3 top-3 bottom-12 grid auto-cols-[88px] grid-flow-col grid-rows-[repeat(auto-fill,112px)] items-start gap-x-3">
         {DESKTOP_ITEMS.map((item) => (
           <DesktopIcon
             key={item.id}
@@ -102,7 +102,6 @@ export function Desktop() {
             icon={<item.icon size={42} />}
           />
         ))}
-        <div className="my-1 h-px w-16 bg-white/20" aria-hidden="true" />
         {repos.map((repo) => (
           <DesktopIcon
             key={repo.name}

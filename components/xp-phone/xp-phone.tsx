@@ -94,7 +94,7 @@ export function XpPhone() {
               />
               <XpPhoneTile
                 label="Projects"
-                subtitle={`${repos.length} repos`}
+                subtitle={`${repos.length} projects`}
                 size="square"
                 accent="gold"
                 icon={<FolderIcon size={28} />}
@@ -154,7 +154,11 @@ export function XpPhone() {
                 <XpPhoneTile
                   key={repo.name}
                   label={repo.name}
-                  subtitle={repo.description ? repo.description.slice(0, 40) + "..." : "Open project"}
+                  subtitle={
+                    repo.description.length > 40
+                      ? repo.description.slice(0, 40) + "…"
+                      : repo.description || "Open project"
+                  }
                   size="square"
                   accent="gold"
                   icon={<FolderIcon size={24} />}
