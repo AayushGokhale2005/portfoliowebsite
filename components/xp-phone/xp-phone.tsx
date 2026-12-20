@@ -1,5 +1,8 @@
 "use client"
 
+import { Games } from "../games"
+import { Gamepad2 } from "lucide-react"
+
 import { useState } from "react"
 import { profile, repos } from "@/lib/portfolio-data"
 import { NotepadIcon, BriefcaseIcon, FolderIcon, IeIcon } from "@/components/xp-icons"
@@ -14,6 +17,7 @@ type Screen =
   | { type: "home" }
   | { type: "about" }
   | { type: "experience" }
+  | { type: "games" }
   | { type: "projects" }
   | { type: "project"; name: string }
 
@@ -43,6 +47,8 @@ export function XpPhone() {
         return "About Me"
       case "experience":
         return "Work Experience"
+      case "games":
+        return "Games"
       case "projects":
         return "My Projects"
       case "project":
@@ -91,6 +97,14 @@ export function XpPhone() {
                 accent="green"
                 icon={<BriefcaseIcon size={32} />}
                 onClick={() => navigate({ type: "experience" })}
+              />
+              <XpPhoneTile
+                label="Games"
+                subtitle="Mine Meadow & Memory Match"
+                size="wide"
+                accent="green"
+                icon={<Gamepad2 size={32} />}
+                onClick={() => navigate({ type: "games" })}
               />
               <XpPhoneTile
                 label="Projects"
@@ -146,6 +160,8 @@ export function XpPhone() {
             <ExperienceContent />
           </div>
         )}
+
+        {screen.type === "games" && <Games />}
 
         {screen.type === "projects" && (
           <div className="xp-phone-start p-3">

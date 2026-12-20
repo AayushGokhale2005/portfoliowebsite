@@ -1,9 +1,11 @@
 "use client"
 
+import { Gamepad2 } from "lucide-react"
+
 import { useEffect, useState } from "react"
 import { StartFlag, IeIcon, NotepadIcon, BriefcaseIcon } from "@/components/xp-icons"
 
-type TaskItem = { id: string; title: string; type: "about" | "experience" | "repo" }
+type TaskItem = { id: string; title: string; type: "about" | "experience" | "games" | "repo" }
 
 type Props = {
   tasks: TaskItem[]
@@ -14,6 +16,7 @@ type Props = {
 }
 
 function TaskIcon({ type }: { type: TaskItem["type"] }) {
+  if (type === "games") return <Gamepad2 size={15} />
   if (type === "about") return <NotepadIcon size={15} />
   if (type === "experience") return <BriefcaseIcon size={15} />
   return <IeIcon size={15} />

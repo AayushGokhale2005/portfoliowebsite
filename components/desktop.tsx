@@ -1,7 +1,11 @@
 "use client"
 
+import { Gamepad2 } from "lucide-react"
+
 import { useState } from "react"
 import { repos } from "@/lib/portfolio-data"
+import { Games } from "./games"
+import { XpWindowShell } from "./xp-window-shell"
 import { DesktopIcon } from "@/components/desktop-icon"
 import {
   FolderIcon,
@@ -15,7 +19,7 @@ import { ExperienceWindow } from "@/components/experience-window"
 import { Taskbar } from "@/components/taskbar"
 import { StartMenu } from "@/components/start-menu"
 
-type WindowType = "about" | "experience" | "repo"
+type WindowType = "about" | "experience" | "games" | "repo"
 
 type OpenWindow = {
   id: string
@@ -29,6 +33,7 @@ const ABOUT_WINDOW_ID = "about-default"
 
 const DESKTOP_ITEMS = [
   { id: "about", label: "About Me", type: "about" as const, icon: NotepadIcon },
+  { id: "games", label: "Games", type: "games" as const, icon: Gamepad2 },
   { id: "experience", label: "Work Experience", type: "experience" as const, icon: BriefcaseIcon },
 ]
 
@@ -77,6 +82,7 @@ export function Desktop() {
   function getTaskTitle(win: OpenWindow) {
     if (win.type === "about") return "About Me"
     if (win.type === "experience") return "Work Experience"
+    if (win.type === "games") return "Games"
     return win.repoName ?? "Project"
   }
 
@@ -99,7 +105,7 @@ export function Desktop() {
             selected={selected === item.id}
             onSelect={() => setSelected(item.id)}
             onOpen={() => openWindow(item.type)}
-            icon={<item.icon size={42} />}
+            icon={item.type === "games" ? <Gamepad2 size={42} color="#162f70" fill="#f0f4ff" /> : <item.icon size={42} />}
           />
         ))}
         {repos.map((repo) => (
@@ -149,6 +155,26 @@ export function Desktop() {
               onFocus={() => focusWindow(win.id)}
               onClose={() => closeWindow(win.id)}
             />
+          )
+        }
+        if (win.type === "games") {
+          return (
+            <XpWindowShell
+              key={win.id}
+              title="Games"
+              icon={<Gamepad2 size={16} />}
+              zIndex={win.z}
+              initialOffset={0}
+              active={activeId === win.id}
+              onFocus={() => focusWindow(win.id)}
+              onClose={() => closeWindow(win.id)}
+              defaultWidth="430px"
+              defaultHeight="min(680px, calc(100dvh - 100px))"
+              statusLeft="Games"
+              statusRight="One extra life per round"
+            >
+              <Games />
+            </XpWindowShell>
           )
         }
         const repo = repos.find((r) => r.name === win.repoName)!
